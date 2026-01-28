@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Invitación Bautizo - Sebastián</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+  --dorado:#c9a646;
+  --dorado-suave:#e0c87e;
+  --dorado-oscuro:#a88c36;
+  --beige:#f8f3e6;
+  --beige-oscuro:#f1e9d2;
+  --marron:#5d4c2e;
+  --texto:#4a4a4a;
+  --sombra:rgba(0,0,0,0.08);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:'Cormorant Garamond', serif;
+  background:var(--beige);
+  color:var(--texto);
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* 🌸 PÉTALOS MEJORADOS */
+.petalo{
+  position:fixed;
+  top:-10px;
+  width:20px;
+  height:20px;
+  background:radial-gradient(circle, var(--dorado-suave) 30%, var(--dorado-oscuro) 100%);
+  border-radius:50% 50% 50% 0;
+  opacity:.6;
+  animation:caer linear infinite;
+  z-index:0;
+  box-shadow:0 0 8px rgba(201, 166, 70, 0.3);
+}
+
+.petalo:nth-child(2n){
+  border-radius:50% 0 50% 50%;
+  background:radial-gradient(circle, #f8f3e6 30%, var(--dorado-suave) 100%);
+}
+
+@keyframes caer{
+  0%{
+    transform:translateY(-10px) rotate(0deg);
+  }
+  100%{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* Pantalla inicio */
+#inicio{
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%, #ffffff 0%, var(--beige) 80%);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  transition:opacity 1.2s ease;
+  text-align:center;
+  cursor:pointer;
+  overflow:hidden;
+}
+
+#inicio::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background-image:url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c9a646' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+  animation:rotate 120s linear infinite;
+  z-index:-1;
+}
+
+@keyframes rotate{
+  0%{transform:rotate(0deg);}
+  100%{transform:rotate(360deg);}
+}
+
+#inicio h1{
+  font-family:'Great Vibes', cursive;
+  font-size:4.5rem;
+  color:var(--dorado);
+  margin-bottom:1rem;
+  text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+  letter-spacing:2px;
+}
+
+#inicio p{
+  margin-top:10px;
+  color:var(--marron);
+  font-size:1.2rem;
+  letter-spacing:1px;
+  animation:latido 2.5s infinite;
+  position:relative;
+  padding:10px 20px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.6);
+}
+
+@keyframes latido{
+  0%,100%{opacity:1; transform:scale(1);}
+  50%{opacity:.7; transform:scale(1.05);}
+}
+
+#contenido{
+  display:none;
+  opacity:0;
+  animation:fadeIn 1.5s ease forwards 0.5s;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;}
+}
+
+/* Decoraciones florales */
+.flor-decorativa{
+  position:absolute;
+  z-index:-1;
+  opacity:0.4;
+  pointer-events:none;
+}
+
+.flor-1{
+  top:5%;
+  left:5%;
+  width:120px;
+  height:120px;
+  background:radial-gradient(circle, var(--dorado-suave) 20%, transparent 70%);
+  border-radius:50%;
+  filter:blur(5px);
+  animation:flotar 8s ease-in-out infinite;
+}
+
+.flor-2{
+  bottom:10%;
+  right:7%;
+  width:150px;
+  height:150px;
+  background:radial-gradient(circle, #f8f3e6 15%, var(--dorado) 60%, transparent 70%);
+  border-radius:50%;
+  filter:blur(8px);
+  animation:flotar 10s ease-in-out infinite reverse;
+}
+
+.flor-3{
+  top:15%;
+  right:10%;
+  width:80px;
+  height:80px;
+  background:radial-gradient(circle, var(--dorado-suave) 30%, transparent 70%);
+  border-radius:50%;
+  filter:blur(4px);
+  animation:flotar 7s ease-in-out infinite 1s;
+}
+
+.flor-4{
+  bottom:20%;
+  left:8%;
+  width:100px;
+  height:100px;
+  background:radial-gradient(circle, #f8f3e6 25%, var(--dorado-suave) 60%, transparent 70%);
+  border-radius:50%;
+  filter:blur(6px);
+  animation:flotar 9s ease-in-out infinite 0.5s reverse;
+}
+
+@keyframes flotar{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-20px) rotate(10deg);}
+}
+
+/* Secciones */
+section{
+  min-height:100vh;
+  padding:80px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  opacity:0;
+  transform:translateY(50px);
+  transition:all 1.2s ease;
+}
+
+section.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.titulo-seccion{
+  font-family:'Playfair Display', serif;
+  font-size:1.8rem;
+  color:var(--dorado);
+  letter-spacing:8px;
+  text-transform:uppercase;
+  margin-bottom:2rem;
+  position:relative;
+  padding-bottom:15px;
+}
+
+.titulo-seccion::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:80px;
+  height:2px;
+  background:linear-gradient(to right, transparent, var(--dorado), transparent);
+}
+
+.nombre-bautizado{
+  font-family:'Great Vibes', cursive;
+  font-size:5.5rem;
+  color:var(--dorado-oscuro);
+  margin:1rem 0;
+  position:relative;
+  display:inline-block;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.1);
+}
+
+.nombre-bautizado::before, .nombre-bautizado::after{
+  content:"✻";
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--dorado);
+  font-size:2.5rem;
+  opacity:0.7;
+}
+
+.nombre-bautizado::before{
+  left:-50px;
+}
+
+.nombre-bautizado::after{
+  right:-50px;
+}
+
+.frase-destacada{
+  margin-top:1.5rem;
+  max-width:600px;
+  font-size:1.4rem;
+  font-style:italic;
+  color:var(--marron);
+  line-height:1.6;
+  padding:20px;
+  position:relative;
+  background:rgba(255,255,255,0.7);
+  border-radius:15px;
+  box-shadow:0 5px 15px var(--sombra);
+}
+
+.frase-destacada::before, .frase-destacada::after{
+  content:"\"";
+  font-size:3rem;
+  color:var(--dorado);
+  position:absolute;
+  font-family:'Playfair Display', serif;
+}
+
+.frase-destacada::before{
+  top:0;
+  left:10px;
+}
+
+.frase-destacada::after{
+  bottom:-20px;
+  right:10px;
+}
+
+.simbolo-cruz{
+  font-size:4rem;
+  color:var(--dorado);
+  margin:2rem 0;
+  animation:brillar 3s infinite;
+  text-shadow:0 0 10px rgba(201, 166, 70, 0.5);
+}
+
+@keyframes brillar{
+  0%,100%{opacity:0.8; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.1);}
+}
+
+.columnas-info{
+  display:flex;
+  gap:60px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:2rem;
+}
+
+.columna{
+  background:rgba(255,255,255,0.8);
+  padding:30px;
+  border-radius:15px;
+  min-width:250px;
+  box-shadow:0 8px 25px var(--sombra);
+  transition:transform 0.4s ease, box-shadow 0.4s ease;
+  border:1px solid rgba(201, 166, 70, 0.2);
+}
+
+.columna:hover{
+  transform:translateY(-10px);
+  box-shadow:0 15px 30px rgba(0,0,0,0.1);
+}
+
+.columna h3{
+  color:var(--dorado-oscuro);
+  margin-bottom:1.5rem;
+  font-family:'Playfair Display', serif;
+  font-size:1.6rem;
+  position:relative;
+  padding-bottom:10px;
+}
+
+.columna h3::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:40px;
+  height:1px;
+  background:var(--dorado);
+}
+
+.columna p{
+  margin:10px 0;
+  font-size:1.3rem;
+  color:var(--marron);
+}
+
+/* Fecha */
+.fecha-destacada{
+  border:2px solid var(--dorado);
+  padding:20px 40px;
+  font-size:2rem;
+  letter-spacing:3px;
+  margin-top:2rem;
+  border-radius:10px;
+  background:rgba(255,255,255,0.9);
+  color:var(--dorado-oscuro);
+  box-shadow:0 5px 15px var(--sombra);
+  position:relative;
+  overflow:hidden;
+}
+
+.fecha-destacada::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:3px;
+  background:linear-gradient(to right, transparent, var(--dorado), transparent);
+}
+
+/* Cuenta regresiva */
+.contenedor-cuenta{
+  margin-top:2rem;
+  padding:30px;
+  background:rgba(255,255,255,0.9);
+  border-radius:15px;
+  box-shadow:0 8px 25px var(--sombra);
+  min-width:300px;
+  border:1px solid rgba(201, 166, 70, 0.2);
+}
+
+.contenedor-cuenta h2{
+  color:var(--dorado-oscuro);
+  margin-bottom:1.5rem;
+  font-family:'Playfair Display', serif;
+  font-size:1.8rem;
+}
+
+#countdown{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.tiempo-unidad{
+  background:var(--beige);
+  padding:15px 10px;
+  border-radius:10px;
+  min-width:80px;
+  box-shadow:0 4px 8px rgba(0,0,0,0.05);
+  border:1px solid rgba(201, 166, 70, 0.3);
+}
+
+.tiempo-valor{
+  font-size:2.2rem;
+  font-weight:bold;
+  color:var(--dorado-oscuro);
+  display:block;
+}
+
+.tiempo-etiqueta{
+  font-size:0.9rem;
+  color:var(--marron);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  margin-top:5px;
+  display:block;
+}
+
+/* Ubicación */
+.icono-iglesia{
+  font-size:3.5rem;
+  color:var(--dorado);
+  margin-bottom:1.5rem;
+  animation:flotar-suave 5s ease-in-out infinite;
+}
+
+@keyframes flotar-suave{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+}
+
+.info-ubicacion{
+  max-width:600px;
+  margin:1.5rem 0;
+  padding:20px;
+  background:rgba(255,255,255,0.8);
+  border-radius:15px;
+  box-shadow:0 5px 15px var(--sombra);
+}
+
+.info-ubicacion h3{
+  color:var(--dorado-oscuro);
+  margin-bottom:10px;
+  font-family:'Playfair Display', serif;
+  font-size:1.5rem;
+}
+
+.info-ubicacion p{
+  color:var(--marron);
+  font-size:1.2rem;
+}
+
+/* Botones */
+.boton{
+  margin-top:2rem;
+  background:linear-gradient(to bottom, var(--dorado), var(--dorado-oscuro));
+  color:white;
+  padding:15px 35px;
+  border-radius:50px;
+  text-decoration:none;
+  transition:all 0.4s ease;
+  box-shadow:0 6px 15px rgba(201, 166, 70, 0.4);
+  font-family:'Playfair Display', serif;
+  font-size:1.2rem;
+  letter-spacing:1px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  border:none;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+  z-index:1;
+}
+
+.boton::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom, var(--dorado-oscuro), var(--dorado));
+  z-index:-1;
+  opacity:0;
+  transition:opacity 0.4s ease;
+}
+
+.boton:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px rgba(201, 166, 70, 0.5);
+}
+
+.boton:hover::before{
+  opacity:1;
+}
+
+.boton:active{
+  transform:translateY(-2px);
+}
+
+/* Botón música */
+.music-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(to bottom, var(--dorado), var(--dorado-oscuro));
+  color:white;
+  border:none;
+  border-radius:50%;
+  width:60px;
+  height:60px;
+  font-size:24px;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  transition:all 0.3s ease;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.music-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Pie de página */
+.pie-pagina{
+  padding:30px;
+  text-align:center;
+  color:var(--marron);
+  font-size:1.1rem;
+  border-top:1px solid rgba(201, 166, 70, 0.2);
+  background:rgba(255,255,255,0.8);
+  margin-top:2rem;
+}
+
+/* Responsive */
+@media (max-width:768px){
+  .nombre-bautizado{font-size:3.5rem;}
+  .titulo-seccion{font-size:1.4rem; letter-spacing:5px;}
+  .frase-destacada{font-size:1.2rem; padding:15px;}
+  .columnas-info{gap:30px;}
+  .columna{min-width:100%;}
+  #countdown{gap:10px;}
+  .tiempo-unidad{min-width:70px; padding:10px 5px;}
+  .tiempo-valor{font-size:1.8rem;}
+  .flor-1, .flor-2, .flor-3, .flor-4{display:none;}
+}
+
+@media (max-width:480px){
+  .nombre-bautizado{font-size:2.8rem;}
+  .nombre-bautizado::before, .nombre-bautizado::after{display:none;}
+  section{padding:60px 15px;}
+  .fecha-destacada{font-size:1.5rem; padding:15px 25px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Pantalla de entrada -->
+<div id="inicio" onclick="abrirInvitacion()">
+  <h1>Mi Bautizo</h1>
+  <p>Toca para abrir la invitación</p>
+</div>
+
+<!-- Contenido principal -->
+<div id="contenido">
+  
+  <!-- Audio de fondo -->
+  <audio id="musica" loop>
+    <source src="C:\Users\DellaFlame\Music\Carlos Rivera - Gracias a Ti (En Vivo).mp3" type="audio/mpeg">
+  </audio>
+  
+  <!-- Botón de música -->
+  <button class="music-btn" onclick="toggleMusic()" title="Reproducir/Pausar música">
+    <i class="fas fa-music"></i>
+  </button>
+  
+  <!-- Decoraciones florales -->
+  <div class="flor-decorativa flor-1"></div>
+  <div class="flor-decorativa flor-2"></div>
+  <div class="flor-decorativa flor-3"></div>
+  <div class="flor-decorativa flor-4"></div>
+  
+  <!-- Sección 1: Presentación -->
+  <section id="presentacion">
+    <div class="titulo-seccion">Con la Gracia de Dios</div>
+    <div class="nombre-bautizado">Sebastián</div>
+    <p class="frase-destacada">"En este día tan sagrado, recibes el sacramento del Bautismo, marcando el inicio de un camino bajo la protección y el amor de Dios. Que el agua bendita que hoy toca tu frente sea un símbolo de pureza que te acompañe siempre. Deseamos que tu vida sea un reflejo de luz, que tu corazón encuentre paz en los momentos difíciles y que nunca olvides que eres un hijo amado del cielo. Que la fe sea tu brújula y el amor de tu familia tu puerto seguro."</p>
+  </section>
+  
+  <!-- Sección 2: Familia y padrinos -->
+  <section id="familia" style="background:rgba(248, 243, 230, 0.5);">
+    <div class="simbolo-cruz">✝</div>
+    <p style="font-size:1.3rem; margin-bottom:2rem; color:var(--marron);">Con la bendición de Dios y el amor de nuestra familia</p>
+    
+    <div class="columnas-info">
+      <div class="columna">
+        <h3>Mis Padres</h3>
+        <p>Esteban Ávila</p>
+        <p>Beatriz López</p>
+      </div>
+      <div class="columna">
+        <h3>Mis Padrinos</h3>
+        <p>David Aburto</p>
+        <p>Yessica Guzmán</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Sección 3: Fecha y cuenta regresiva -->
+  <section id="fecha">
+    <div class="contenedor-cuenta">
+      <h2>Faltan para este día bendito</h2>
+      <div id="countdown">
+        <!-- La cuenta regresiva se llenará con JavaScript -->
+      </div>
+    </div>
+    
+    <div class="fecha-destacada">21 de Marzo, 2026</div>
+  </section>
+  
+  <!-- Sección 4: Ubicación -->
+  <section id="ubicacion" style="background:rgba(248, 243, 230, 0.5);">
+    <div class="icono-iglesia">
+      <i class="fas fa-church"></i>
+    </div>
+    
+    <p style="font-size:1.3rem; color:var(--marron);">La ceremonia se llevará a cabo en</p>
+    
+    <div class="info-ubicacion">
+      <h3>Parroquia Nuestra Madre de Guadalupe</h3>
+      <p>MZ 016, Libertad, Ciudad Nicolás Romero</p>
+    </div>
+    
+    <a class="boton" href="https://www.google.com/maps/place/Parroquia+Nuestra+Madre+De+Guadalupe/@19.6400497,-99.3064391,17z/data=!3m1!4b1!4m6!3m5!1s0x85d219145684a5a7:0x64882abd2656c906!8m2!3d19.6400447!4d-99.3038642!16s%2Fg%2F11f1vv224h?entry=ttu&g_ep=EgoyMDI2MDEyNS4wIKXMDSoASAFQAw%3D%3D" target="_blank">
+      <i class="fas fa-map-marker-alt"></i> Ver Ubicación
+    </a>
+  </section>
+  
+  <!-- Sección 5: Confirmación -->
+  <section id="confirmacion">
+    <p style="max-width:600px; font-size:1.4rem; line-height:1.7; color:var(--marron); margin-bottom:2rem;">
+      Con mucha alegría y gratitud a Dios, te invitamos a acompañarnos en este día tan especial, 
+      donde celebraremos el Bautizo de <strong style="color:var(--dorado-oscuro);">Sebastián</strong>.
+      Tu presencia será una bendición para nuestra familia.
+    </p>
+    
+    <a class="boton" href="https://web.whatsapp.com/" target="_blank">
+      <i class="fab fa-whatsapp"></i> Confirmar Asistencia
+    </a>
+    
+    <div class="pie-pagina">
+      <p>Que la paz del Señor esté contigo y tu familia</p>
+      <p style="margin-top:10px; font-size:1rem; color:var(--dorado);">Con cariño, la familia Ávila López</p>
+    </div>
+  </section>
+  
+</div>
+
+<script>
+// 🌸 Generar pétalos animados
+for(let i = 0; i < 30; i++){
+  let p = document.createElement("div");
+  p.className = "petalo";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (6 + Math.random() * 8) + "s";
+  p.style.animationDelay = Math.random() * 5 + "s";
+  p.style.opacity = 0.3 + Math.random() * 0.4;
+  document.body.appendChild(p);
+}
+
+// Música suave de fondo
+const musica = document.getElementById("musica");
+let musicaIniciada = false;
+let musicaPausada = false;
+
+function abrirInvitacion(){
+  document.getElementById("inicio").style.opacity = "0";
+  setTimeout(() => {
+    document.getElementById("inicio").style.display = "none";
+    document.getElementById("contenido").style.display = "block";
+    iniciarMusica();
+    mostrarSeccion();
+    
+    // Forzar una primera verificación de visibilidad
+    window.dispatchEvent(new Event('scroll'));
+  }, 1000);
+}
+
+function iniciarMusica(){
+  if(musicaIniciada) return;
+  
+  // Intentar reproducir con interacción del usuario
+  musica.volume = 0;
+  
+  // Usar una promesa para manejar la reproducción
+  const playPromise = musica.play();
+  
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      musicaIniciada = true;
+      let v = 0;
+      let fade = setInterval(() => {
+        if(v < 0.6){
+          v += 0.05; 
+          musica.volume = v;
+        } else {
+          clearInterval(fade);
+        }
+      }, 200);
+    }).catch(error => {
+      console.log("La reproducción automática fue prevenida:", error);
+      // Mostrar mensaje para que el usuario interactúe
+      document.querySelector('.music-btn').style.animation = "latido 1s infinite";
+    });
+  }
+}
+
+function toggleMusic(){
+  if(musica.paused){
+    musica.play();
+    document.querySelector('.music-btn').innerHTML = '<i class="fas fa-music"></i>';
+    document.querySelector('.music-btn').style.animation = "none";
+  } else {
+    musica.pause();
+    document.querySelector('.music-btn').innerHTML = '<i class="fas fa-pause"></i>';
+  }
+}
+
+// Scroll animaciones
+const secciones = document.querySelectorAll("section");
+function mostrarSeccion(){
+  const trigger = window.innerHeight * 0.8;
+  
+  secciones.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if(rect.top < trigger && rect.bottom > 0) {
+      sec.classList.add("visible");
+    }
+  });
+}
+
+window.addEventListener("scroll", mostrarSeccion);
+
+// ⏳ Cuenta regresiva FUNCIONAL
+const fechaEvento = new Date("March 21, 2026 12:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+function actualizarCuentaRegresiva() {
+  const ahora = new Date().getTime();
+  const distancia = fechaEvento - ahora;
+
+  if (distancia < 0) {
+    countdown.innerHTML = `
+      <div class="tiempo-unidad">
+        <span class="tiempo-valor">0</span>
+        <span class="tiempo-etiqueta">Días</span>
+      </div>
+      <div class="tiempo-unidad">
+        <span class="tiempo-valor">0</span>
+        <span class="tiempo-etiqueta">Horas</span>
+      </div>
+      <div class="tiempo-unidad">
+        <span class="tiempo-valor">0</span>
+        <span class="tiempo-etiqueta">Minutos</span>
+      </div>
+      <div class="tiempo-unidad">
+        <span class="tiempo-valor">0</span>
+        <span class="tiempo-etiqueta">Segundos</span>
+      </div>
+    `;
+    return;
+  }
+
+  const dias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+  const horas = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+  const segundos = Math.floor((distancia % (1000 * 60)) / 1000);
+
+  countdown.innerHTML = `
+    <div class="tiempo-unidad">
+      <span class="tiempo-valor">${dias}</span>
+      <span class="tiempo-etiqueta">Días</span>
+    </div>
+    <div class="tiempo-unidad">
+      <span class="tiempo-valor">${horas}</span>
+      <span class="tiempo-etiqueta">Horas</span>
+    </div>
+    <div class="tiempo-unidad">
+      <span class="tiempo-valor">${minutos}</span>
+      <span class="tiempo-etiqueta">Minutos</span>
+    </div>
+    <div class="tiempo-unidad">
+      <span class="tiempo-valor">${segundos}</span>
+      <span class="tiempo-etiqueta">Segundos</span>
+    </div>
+  `;
+}
+
+// Inicializar cuenta regresiva
+actualizarCuentaRegresiva();
+setInterval(actualizarCuentaRegresiva, 1000);
+
+// Inicializar primera sección como visible
+window.addEventListener('load', () => {
+  if(document.getElementById("contenido").style.display === "block") {
+    document.querySelector("section").classList.add("visible");
+  }
+});
+</script>
+
+</body>
+</html>
